@@ -1,4 +1,4 @@
-# ziyueli-site
+# ziyuestudio
 
 Static site for Ziyue Li. Hosted on GitHub Pages. No framework.
 

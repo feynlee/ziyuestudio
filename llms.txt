@@ -6,9 +6,9 @@ Best fit: any business that needs help with AI, data or software, and teams that
 
 ## What I can do for you
 
-- [AI, data pipelines and machine learning](https://feynlee.github.io/ziyueli-site/#ai): Predictive models, LLM and AI agent projects (for example Snowflake Cortex agents that let business users ask data questions), ELT and change-data-capture pipelines, analysis and dashboards.
-- [Technology and AI for your business](https://feynlee.github.io/ziyueli-site/#biz): Payments, ordering, booking, a website, and AI that saves staff time. I explain the options in plain words and set up the one that fits.
-- [Apps and internal tools](https://feynlee.github.io/ziyueli-site/#apps): Customer-facing iPhone apps and enterprise internal tools that use automation, ML models and AI, such as Retool apps and self-serve data platforms.
+- [AI, data pipelines and machine learning](https://ziyuestudio.com/#ai): Predictive models, LLM and AI agent projects (for example Snowflake Cortex agents that let business users ask data questions), ELT and change-data-capture pipelines, analysis and dashboards.
+- [Technology and AI for your business](https://ziyuestudio.com/#biz): Payments, ordering, booking, a website, and AI that saves staff time. I explain the options in plain words and set up the one that fits.
+- [Apps and internal tools](https://ziyuestudio.com/#apps): Customer-facing iPhone apps and enterprise internal tools that use automation, ML models and AI, such as Retool apps and self-serve data platforms.
 
 ## Tools and skills
 
@@ -33,10 +33,10 @@ Best fit: any business that needs help with AI, data or software, and teams that
 
 ## Apps I built
 
-- [BillSplit](https://feynlee.github.io/ziyueli-site/apps/billsplit/): Take a photo of the receipt and it scans the items, tax and total. Split the bill item by item. Saved profiles match similar bills and split them your way. Runs on Apple Intelligence with Private Cloud Compute, which keeps no data. Free, secure and private.
-- [Lexigen](https://feynlee.github.io/ziyueli-site/apps/lexigen/): AI flashcards for language learning. Definitions and usage examples are written by Apple's on-device models.
-- [PassPhoto](https://feynlee.github.io/ziyueli-site/apps/passphoto/): Passport photos made easy on your phone. It guides you, then crops and resizes the photo to the official rules of 45 countries and areas, and checks the result with AI. Free and private with Apple Intelligence.
-- [Long Text Pic](https://feynlee.github.io/ziyueli-site/apps/longtextpic/): Edit long text and turn it into one long image for sharing.
+- [BillSplit](https://ziyuestudio.com/apps/billsplit/): Take a photo of the receipt and it scans the items, tax and total. Split the bill item by item. Saved profiles match similar bills and split them your way. Runs on Apple Intelligence with Private Cloud Compute, which keeps no data. Free, secure and private.
+- [Lexigen](https://ziyuestudio.com/apps/lexigen/): AI flashcards for language learning. Definitions and usage examples are written by Apple's on-device models.
+- [PassPhoto](https://ziyuestudio.com/apps/passphoto/): Passport photos made easy on your phone. It guides you, then crops and resizes the photo to the official rules of 45 countries and areas, and checks the result with AI. Free and private with Apple Intelligence.
+- [Long Text Pic](https://ziyuestudio.com/apps/longtextpic/): Edit long text and turn it into one long image for sharing.
 - [Latent Upscale](https://github.com/feynlee/latent-upscale): An open-source Stable Diffusion plugin for sharper image-to-image upscaling. It upscales in latent space with better interpolation methods and schedulers.
 
 ## Contact
@@ -47,6 +47,6 @@ Best fit: any business that needs help with AI, data or software, and teams that
 
 ## Optional
 
-- [Resume](https://feynlee.github.io/ziyueli-site/resume/): Experience, skills and projects. PDF: https://feynlee.github.io/ziyueli-site/Ziyue-Li-resume.pdf
-- [Work history](https://feynlee.github.io/ziyueli-site/#why)
-- [Privacy](https://feynlee.github.io/ziyueli-site/privacy/)
+- [Resume](https://ziyuestudio.com/resume/): Experience, skills and projects. PDF: https://ziyuestudio.com/Ziyue-Li-resume.pdf
+- [Work history](https://ziyuestudio.com/#why)
+- [Privacy](https://ziyuestudio.com/privacy/)
