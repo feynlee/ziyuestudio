@@ -65,7 +65,7 @@ button{font:inherit;color:inherit}
 
 main{position:relative;z-index:1}
 .sec{min-height:100vh;display:flex;align-items:center;padding-block:120px 80px;padding-left:max(20px, env(safe-area-inset-left,0px));padding-right:max(20px, env(safe-area-inset-right,0px))}
-@media (min-width:900px){.sec{padding-left:max(7vw, env(safe-area-inset-left,0px))}}
+@media (min-width:900px){.sec{padding-left:max(7vw, calc((100vw - 1200px) / 2 + 24px), env(safe-area-inset-left,0px))}}
 .col{width:100%;max-width:580px}
 main{overflow-x:clip}
 @media (max-width:899px){.sec{padding-top:44vh;align-items:flex-start}.col{background:var(--scrim);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:var(--rad);padding:24px 20px;margin-inline:auto}}
