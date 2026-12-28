@@ -21,6 +21,7 @@
 <meta name="google-site-verification" content="RvkpZ-pswX4H2odlteDyyqgXwGAsnGpV4q4g7ULwENw">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://ziyuestudio.com/#person","name":"Ziyue Li","jobTitle":"AI and data consultant, machine learning engineer and app developer","description":"Independent AI and data consultant in Tampa, Florida. Ten years of applied machine learning and data engineering, Ph.D. in physics. Builds machine learning models, data pipelines, AI agents, internal tools and iPhone apps.","alumniOf":[{"@type":"CollegeOrUniversity","name":"North Carolina State University"},{"@type":"CollegeOrUniversity","name":"University of Science and Technology Beijing"}],"knowsLanguage":["English","Mandarin Chinese"],"url":"https://ziyuestudio.com/","address":{"@type":"PostalAddress","addressLocality":"Tampa","addressRegion":"FL","addressCountry":"US"},"knowsAbout":["Machine learning","Data engineering","Data pipelines","AI agents","Large language models","PyTorch","Snowflake","AWS","Airflow","dbt","Terraform","PySpark","Retool","Swift and SwiftUI","iOS app development"],"sameAs":["https://github.com/feynlee","https://linkedin.com/in/ziyueli"],"email":"ziyueli.business@gmail.com"},{"@type":"ProfessionalService","@id":"https://ziyuestudio.com/#service","name":"Ziyue Li, AI and data consulting","url":"https://ziyuestudio.com/","founder":{"@id":"https://ziyuestudio.com/#person"},"areaServed":[{"@type":"City","name":"Tampa"},{"@type":"Place","name":"Worldwide (remote)"}],"address":{"@type":"PostalAddress","addressLocality":"Tampa","addressRegion":"FL","addressCountry":"US"},"availableLanguage":["English","Mandarin Chinese"],"sameAs":["https://github.com/feynlee","https://linkedin.com/in/ziyueli"],"description":"Independent AI and data consulting in Tampa, Florida and remotely anywhere in the world: machine learning, data pipelines, AI agents, internal tools, and technology and AI help for small businesses.","hasOfferCatalog":{"@type":"OfferCatalog","name":"Services","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"AI, data pipelines and machine learning","description":"Predictive models, LLM and AI agent projects, ELT and change-data-capture pipelines, analysis and dashboards."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Technology and AI for your business","description":"Payments, ordering, booking, a website, and AI that saves staff time."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Apps and internal tools","description":"Customer iPhone apps and enterprise internal tools with automation, ML models and AI."}}]}}]}</script>
 <script defer src="assets/consent.js"></script>
+<script src="https://app.ziyuestudio.com/form.js" data-client="ziyuestudio" defer></script>
 <style>
 /* One live 3D network behind the page. It reshapes for each section: globe with three orbits, storefront, neural layers, phone, Borromean rings, double helix, galaxy.
    Two themes, Midnight and Daylight. Laptop, phone, neural net and business system are 3D models built from parts. */
@@ -208,7 +209,20 @@ main{overflow-x:clip}
 .timeline time{font-variant-numeric:tabular-nums;color:var(--muted);font-size:.95rem;padding-top:2px}
 .timeline span{padding-left:6px}
 
-.contact h2{max-width:12em}
+.contact h2{max-width:12em;font-size:clamp(2.5rem,5vw,3.9rem)}
+.contact .col{max-width:1280px;display:flex;flex-wrap:wrap;gap:32px clamp(32px,5vw,80px);align-items:flex-start}
+.contact-intro,.lf-card{flex:1 1 360px;min-width:0}
+.demo-link{color:var(--c1);font-weight:600;text-underline-offset:4px}
+:root[data-style="daylight"] .demo-link{color:#9B5D00}
+.reach{margin-top:28px;color:var(--muted);display:grid;gap:8px;overflow-wrap:anywhere}
+/* the form from the website service (form.js) takes its colors from these variables */
+.lf-card{--lf-accent:var(--c1);--lf-accent-ink:var(--on-c1);--lf-field:var(--bg2);--lf-ink:var(--text);--lf-muted:var(--muted);--lf-line:color-mix(in srgb,var(--muted) 60%,var(--bg2));--lf-radius:12px;--lf-font:var(--body);
+  box-sizing:border-box;background:color-mix(in srgb,var(--bg2) 55%,var(--bg));border:1px solid var(--line);border-radius:20px;padding:28px}
+:root[data-style="daylight"] .lf-card{--lf-accent:#9B5D00;background:var(--bg2)}
+.lf-fallback{display:grid;gap:16px;justify-items:start}
+.lf-card .fine{margin-top:16px}
+@media (min-width:900px){.sec.contact{padding-right:max(clamp(32px,6vw,160px), env(safe-area-inset-right,0px))}}
+@media (max-width:899px){.sec.contact{padding-top:96px}.contact .col{background:none;backdrop-filter:none;-webkit-backdrop-filter:none;padding:0;gap:16px}.contact-intro{flex-basis:100%;background:var(--scrim);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:var(--rad);padding:22px 16px}.lf-card{flex-basis:100%;padding:22px 16px}}
 .mail{user-select:all}
 .fine{margin-top:12px;font-size:.82rem;color:var(--muted)}
 .fine a{color:var(--text)}
@@ -263,7 +277,7 @@ html.view-open{overflow:hidden}
 <header class="top"><div class="in">
   <a class="brand" href="#hero">Ziyue Li</a>
   <nav class="menu" aria-label="Sections">
-    <a href="#biz" data-for="biz">Small business</a><a href="#ai" data-for="ai">AI &amp; Data</a><a href="#apps" data-for="apps">Products</a><a href="#why" data-for="why">Why me</a><a href="#contact" data-for="contact">Contact</a>
+    <a href="#biz" data-for="biz">Small business</a><a href="#ai" data-for="ai">AI &amp; Data</a><a href="#apps" data-for="apps">Products</a><a href="demo/">Live demo</a><a href="#why" data-for="why">Why me</a><a href="#contact" data-for="contact">Contact</a>
   </nav>
   <button class="themebtn" id="themebtn" type="button" aria-label="Switch to Daylight theme" title="Switch theme"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
 </div></header>
@@ -276,7 +290,7 @@ html.view-open{overflow:hidden}
       <ul class="proof">
         <li>Applied ML since 2016</li><li>Data pipelines, end to end</li><li>AI practitioner</li><li>Engineering and analysis</li><li>Apps and internal tools</li><li>System designer</li>
       </ul>
-      <div class="cta"><a class="btn" href="https://calendar.app.google/rnUERQypoLeDZwRb8" target="_blank" rel="noopener">Book a 30-minute call</a><a class="ghost" href="#biz">See what I do</a></div>
+      <div class="cta"><a class="btn" href="#contact" data-lead-book>Book a 30-minute call</a><a class="ghost" href="#biz">See what I do</a></div>
       <p class="fine">Booking uses Google Calendar. <a href="privacy/">Privacy</a></p>
     </div>
   </section>
@@ -291,6 +305,7 @@ html.view-open{overflow:hidden}
         <div><b>Put AI to work</b><span>Customer replies, quotes, reports and paperwork, set up with your own data.</span></div>
         <div><b>Build and support</b><span>Ordering, payments, website and apps, plus training and help afterward.</span></div>
       </div>
+      <p class="terms">With my website service, every request gets a reply within seconds, and you can send invoices and ask for reviews. <a class="demo-link" href="demo/">Try the live demo</a></p>
       <div class="cta" style="margin-top:20px"><a class="btn" href="#contact">Get in touch</a></div>
     </div>
   </section>
@@ -362,11 +377,25 @@ html.view-open{overflow:hidden}
 
   <section class="sec contact" id="contact" data-mode="hello">
     <div class="col">
-      <h2>Tell me what you want to stop doing by hand.</h2>
-      <p class="lede">Or what you want to improve, fix, or get out of your data. In a 30-minute call we can tell whether it is a one-time setup, a two-week project or a longer contract.</p>
-      <div class="cta"><a class="btn" href="https://calendar.app.google/rnUERQypoLeDZwRb8" target="_blank" rel="noopener">Book a 30-minute call</a><span style="color:var(--muted)">or email <a class="mail" href="mailto:ziyueli.business@gmail.com">ziyueli.business@gmail.com</a></span></div>
-      <p style="margin-top:18px"><a href="https://linkedin.com/in/ziyueli" rel="me" style="color:var(--text)">Connect on LinkedIn</a></p>
-      <p class="fine">Your name and email are used only to arrange and run the call. <a href="privacy/">Privacy</a></p>
+      <div class="contact-intro">
+        <h2>Tell me what you want to stop doing by hand.</h2>
+        <p class="lede">Send a few lines and you'll get a reply by email right away, or you can pick a time to talk.</p>
+        <p style="margin-top:28px"><a class="demo-link" href="demo/">See this form at work for a sample business</a></p>
+        <div class="reach">
+          <p>Or email <a class="mail" href="mailto:ziyueli.business@gmail.com">ziyueli.business@gmail.com</a></p>
+          <p><a href="https://linkedin.com/in/ziyueli" rel="me" style="color:var(--text)">Connect on LinkedIn</a></p>
+        </div>
+      </div>
+      <div class="lf-card">
+        <div data-lead-form="ziyuestudio">
+          <div class="lf-fallback">
+            <p>Send me a few lines by email, or pick a time for a 30-minute call.</p>
+            <a class="btn" href="mailto:ziyueli.business@gmail.com">Email me</a>
+            <a class="ghost" href="https://calendar.app.google/rnUERQypoLeDZwRb8" target="_blank" rel="noopener">Pick a time on Google Calendar</a>
+          </div>
+        </div>
+        <p class="fine">I use your details only to answer you. <a href="privacy/">Privacy</a></p>
+      </div>
     </div>
   </section>
 </main>
