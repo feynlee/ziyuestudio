@@ -238,7 +238,7 @@ main{overflow-x:clip}
 :root[data-style="daylight"] .lf-card{--lf-accent:#9B5D00;background:var(--bg2)}
 .lf-fallback{display:grid;gap:16px;justify-items:start}
 .lf-card .fine{margin-top:16px}
-@media (max-width:699px){.stage h1{top:76px}.core{top:36.5%;width:220px;padding:36px 10px}.opts{position:absolute;left:0;right:0;bottom:18px;display:grid;gap:7px}.opts button{position:static;transform:none;width:auto;max-width:none;min-height:46px;padding:8px 16px;font-size:1rem;border-radius:99px}.opts button:hover{transform:none}.lf-in-card{padding:20px 18px}}
+@media (max-width:699px){.stage h1{top:76px}.core{top:38%;width:210px;padding:34px 10px;font-size:1.45rem}.opts{position:absolute;left:0;right:0;bottom:18px;display:grid;gap:7px}.opts button{position:static;transform:none;width:auto;max-width:none;min-height:46px;padding:8px 16px;font-size:1rem;border-radius:99px}.opts button:hover{transform:none}.lf-in-card{padding:20px 18px}}
 @media (max-width:699px) and (max-height:779px){.stage{min-height:740px}.stage h1{font-size:1.6rem}}
 @media (prefers-reduced-motion:reduce){.stage *,.dock{transition:none!important}}
 .mail{user-select:all}
@@ -407,7 +407,7 @@ html.view-open{overflow:hidden}
       <ol class="timeline">
         <li><time>2008 to 2015</time><span>Research and teaching assistant at NC State, particle physics, Ph.D. in 2015</span></li>
         <li><time>2016</time><span>Data Science Fellow at The Data Incubator</span></li>
-        <li><time>2016 to 2020</time><span>Data Scientist at First.io. I was the only data scientist on the team.</span></li>
+        <li><time>2016 to 2019</time><span>Data Scientist at First.io. I was the only data scientist on the team.</span></li>
         <li><time>2020 to 2026</time><span>Data Scientist at RE/MAX: models, data pipelines, and apps with AI tools that automate other teams' manual work</span></li>
         <li><time>2026</time><span>Independent consultant, contractor and app developer</span></li>
       </ol>
@@ -466,7 +466,7 @@ function sideFrame(){const wide=W>=900,col=Math.min(1280,W-2*Math.max(32,Math.mi
 let heroShape='globe',edge={w:600,h:400,r:26,done:.34};const cur={};
 function frame(){const side=sideFrame(),hero=!prevSec||prevSec==='hero',r=hero&&stage?stage.getBoundingClientRect():null;let t=side,lock=0;
   if(r&&heroShape==='edge'){const b=card.getBoundingClientRect();t={cx:b.left+b.width/2,cy:b.top+b.height/2,s:100};lock=1;}
-  else if(r)t=W>=700?{cx:W/2,cy:r.height*.59,s:Math.min(r.height*.2,W*.17)}:{cx:W/2,cy:r.height*.365,s:Math.min(r.height*.117,W*.3)};
+  else if(r)t=W>=700?{cx:W/2,cy:r.height*.59,s:Math.min(r.height*.2,W*.17)}:{cx:W/2,cy:r.height*.38,s:Math.min(r.height*.105,W*.27)};
   if(cur.s==null||reduce)Object.assign(cur,t);
   const k=lock?.35:.1;for(const q of['cx','cy','s'])cur[q]+=(t[q]-cur[q])*k;
   cur.y=cur.cy+(r&&!lock?r.top:0);return{cx:cur.cx,cy:cur.y,s:cur.s};}
@@ -644,9 +644,10 @@ function sample(m){const key=m+'|'+fontOf()+'|'+N;if(cache[key])return cache[key
   return cache[key]=out;}
 let modeT0=0;
 function setMode(m,force,gentle){if(m===mode&&!force)return;modeT0=performance.now()/1000;const fly=!force&&!gentle&&!reduce&&!!mode;mode=m;vYaw=vTilt=0;const T=sample(m),now=performance.now(),f=frame();
-  if(fly){flyT=now;flyDir=-flyDir;flyWay=way;}E=1;Et=0;holdE=now+(fly?1900:1300);syncApart();
+  if(fly){flyT=now;flyDir=-flyDir;flyWay=way;}const quick=m==='edge'||stage.classList.contains('going'); // the form does not wait for the particles
+  E=quick?0:1;Et=0;holdE=now+(fly?1900:1300);syncApart();
   for(let i=0;i<N;i++){const p=P[i],t=T[i];p.ax=p.mx;p.ay=p.my;p.az=p.mz;p.bx=t[0];p.by=t[1];p.bz=t[2];p.c=t[3];p.ex=t[4];p.ey=t[5];p.ez=t[6];p.fx=t[7]||0;p.fy=t[8]||0;p.fz=t[9]||0;p.fl=!!(p.fx||p.fy||p.fz);p.fly=fly;p.fw=way;
-    p.t0=now+(t[0]+1)*(fly?200:260)+rnd(0,220);p.dur=fly?rnd(1500,2000):rnd(1100,1700);const a=rnd(0,6.283),k=rnd(.25,.9);p.ox=Math.cos(a)*k;p.oy=Math.sin(a)*k;p.oz=rnd(-.6,.6);}
+    p.t0=quick?now+rnd(0,160):now+(t[0]+1)*(fly?200:260)+rnd(0,220);p.dur=quick?rnd(450,850):fly?rnd(1500,2000):rnd(1100,1700);const a=rnd(0,6.283),k=rnd(.25,.9);p.ox=Math.cos(a)*k;p.oy=Math.sin(a)*k;p.oz=rnd(-.6,.6);}
   document.querySelectorAll('.morphs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));}
 function resize(){D=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*D;cv.height=H*D;cx.setTransform(D,0,0,D,0,0);
   const want=W<700?5000:12000;if(want!==N){N=want;P=[];for(let i=0;i<N;i++){const x=rnd(-2,2),y=rnd(-1.5,1.5),z=rnd(-1,1);P.push({mx:x,my:y,mz:z,ax:x,ay:y,az:z,bx:x,by:y,bz:z,c:i%3,t0:0,dur:1,ox:0,oy:0,oz:0,ex:0,ey:0,ez:0,fx:0,fy:0,fz:0,fl:false,fly:false,dx:0,dy:0,ph:rnd(0,6.283),sx:0,sy:0,q:1});}
@@ -751,7 +752,7 @@ function pickOpt(t){picked=t;scrollTo({top:0});pulses.push({x:cur.cx,y:cur.y,t:p
   if(formState==='ready'){
     // the globe turns into the thing they picked for a moment, and then into the edge of the form
     formApi.choose(t);const show=shapeOf(t);if(reduce||show==='globe'){openCard();return;}
-    heroShape=show;setMode(show,true);stage.classList.add('going');setTimeout(()=>{stage.classList.remove('going');openCard();},1500);
+    stage.classList.add('going');heroShape=show;setMode(show,true);setTimeout(()=>{stage.classList.remove('going');openCard();},1500);
   }else openCard();}
 document.getElementById('cardx').addEventListener('click',()=>closeCard(true));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&stage.classList.contains('open')&&card.contains(document.activeElement))closeCard(true);});

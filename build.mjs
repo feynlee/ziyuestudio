@@ -566,7 +566,7 @@ const resumeJobs = [
     ['Machine learning', ['Built agent termination prediction models: +50% accuracy.', 'Rebuilt the core listing model in PyTorch: +10% accuracy. Restructured its AWS pipeline: -20% cost and time.']],
     ['Data engineering', ['ELT and change-data-capture pipelines into Snowflake, orchestrated with Airflow on AWS; a model experimentation framework; a migration of data and services across AWS accounts.']],
   ] },
-  { when: '2016 to 2020', role: 'Data Scientist', org: 'First.io, a startup', body: ['Only data scientist. Built the core predictive model in PySpark and pipelines handling 350 GB a month.'] },
+  { when: '2016 to 2019', role: 'Data Scientist', org: 'First.io, a startup', body: ['Only data scientist. Built the core predictive model in PySpark and pipelines handling 350 GB a month.'] },
   { when: '2008 to 2015', role: 'Research and Teaching Assistant', org: 'North Carolina State University', body: ['Particle physics research with numerical code; 4 papers.'] },
 ];
 const resumeStats = [['+50%', 'accuracy, agent termination model'], ['+10%', 'accuracy, PyTorch rebuild of core model'], ['-20%', 'cost and time, its AWS pipeline'], ['350 GB', 'a month in pipelines I built, First.io'], ['AI agents', 'internal data platform, Snowflake Cortex']];
