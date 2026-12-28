@@ -224,7 +224,7 @@ main{overflow-x:clip}
 :root[data-style="daylight"] .lf-card{--lf-accent:#9B5D00;background:var(--bg2)}
 .lf-fallback{display:grid;gap:16px;justify-items:start}
 .lf-card .fine{margin-top:16px}
-@media (max-width:899px){.sec.hero{flex-direction:column;align-items:stretch;padding-top:26vh;gap:16px}.hero .proof{display:none}.lf-card{flex:none;width:100%;margin-inline:auto;max-width:580px;padding:22px 16px}}
+@media (max-width:899px){.sec.hero{flex-direction:column;align-items:stretch;padding-top:84px;gap:18px}.hero .col{display:contents}.hero .col>*{order:2;margin-block:0;width:100%;max-width:580px;margin-inline:auto}.hero .col>h1{order:0;font-size:clamp(1.9rem,8.4vw,2.6rem);text-shadow:0 0 18px var(--bg),0 0 6px var(--bg)}.hero .lf-card{order:1}.hero .proof{display:none}.lf-card{flex:none;width:100%;margin-inline:auto;max-width:580px;padding:22px 16px}}
 .mail{user-select:all}
 .fine{margin-top:12px;font-size:.82rem;color:var(--muted)}
 .fine a{color:var(--text)}
@@ -704,6 +704,8 @@ addEventListener('resize',()=>{cols.forEach(c=>c&&(c.dataset.o=''));depth();});
 function onScroll(){const y=scrollY,dy=y-lastY;lastY=y;if(dy){way=dy>0?1:-1;scrollPush=Math.max(-.2,Math.min(.2,scrollPush+dy*.0009));}
   depth();
   let best=null,bd=1e9;for(const s of secs){const r=s.getBoundingClientRect();const d=Math.abs(r.top+r.height/2-innerHeight/2);if(d<bd){bd=d;best=s;}}
+  // On phones the first screen is all text and form, so the 3D shape goes faint behind it.
+  cv.style.transition='opacity .4s';cv.style.opacity=best.id==='hero'&&innerWidth<900?.28:1;
   if(best.id==='hero'){if(!manual){if(!heroAuto){lastCycle=performance.now();cycleI=0;if(mode!=='globe')setMode('globe');}heroAuto=true;}}else{manual=false;heroAuto=false;if(!(PAIRS[best.id]&&PAIRS[best.id].includes(mode)))setMode(best.dataset.mode);}
   if(PAIRS[best.id]){if(prevSec!==best.id){pairAuto=best.id;lastApps=performance.now();}}else pairAuto='';
   prevSec=best.id;
