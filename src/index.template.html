@@ -90,9 +90,16 @@ main{overflow-x:clip}
 .opts button:hover{transform:translate(-50%,-50%) scale(1.04)}
 .hero-intro{max-width:46rem;margin:0 auto;padding:40px 20px 90px;text-align:center}
 .hero-intro .lede{max-width:none;margin-top:0}.hero-intro .proof{justify-content:center}
-.btn.dock{position:fixed;z-index:15;left:50%;bottom:max(22px,env(safe-area-inset-bottom,0px));translate:-50% 0;white-space:nowrap;background:var(--c1);color:var(--on-c1);box-shadow:0 14px 40px -10px rgba(0,0,0,.7);transition:opacity .3s,visibility .3s,transform .3s}
-.btn.dock[hidden]{display:block;opacity:0;visibility:hidden;transform:translateY(20px)}
-:root[data-style="daylight"] .btn.dock{background:#9B5D00}
+.quick{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px;margin-top:26px}
+.btn.amber{white-space:nowrap;background:var(--c1);color:var(--on-c1)}
+:root[data-style="daylight"] .btn.amber{background:#9B5D00}
+/* One button for the page. It floats at the bottom, and it settles into its place in the last section. The script sets its place. */
+.btn.dock{position:fixed;z-index:15;left:0;top:0;box-shadow:0 14px 40px -10px rgba(0,0,0,.7);transform:translate(var(--dx,0),var(--dy,100vh));transition:opacity .3s,visibility .3s}
+.btn.dock:hover{transform:translate(var(--dx,0),calc(var(--dy,100vh) - 2px))}
+.btn.dock[hidden]{display:block;opacity:0;visibility:hidden}
+.btn.dock.set{display:none}
+#slot{transition:transform .2s}
+#slot.wait{visibility:hidden}
 .proof{list-style:none;margin:26px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .proof li{font-size:.9rem;padding:6px 12px;border:1px solid var(--line);border-radius:999px;color:var(--text);background:color-mix(in srgb,var(--bg2) 70%,transparent)}
 .morphs{margin-top:26px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
@@ -231,7 +238,9 @@ main{overflow-x:clip}
 .x{position:absolute;z-index:1;right:14px;top:14px;width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:50%;background:none;color:var(--muted);cursor:pointer}.x:hover{color:var(--text)}
 .demo-link{color:var(--c1);font-weight:600;text-underline-offset:4px}
 :root[data-style="daylight"] .demo-link{color:#9B5D00}
-.reach{margin-top:28px;color:var(--muted);display:grid;gap:8px;overflow-wrap:anywhere}
+.reach{list-style:none;margin:34px 0 0;padding:0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.reach li{display:grid;grid-template-columns:6.5rem 1fr;gap:14px;padding:13px 0;border-bottom:1px solid var(--line)}.reach span{color:var(--muted)}.reach a{text-underline-offset:4px}
+@media (max-width:480px){.reach{margin-top:24px}.reach li{grid-template-columns:4.6rem 1fr;gap:10px;font-size:.94rem}}
 /* the form from the website service (form.js) takes its colors from these variables */
 .lf-card{--lf-accent:var(--c1);--lf-accent-ink:var(--on-c1);--lf-field:var(--bg2);--lf-ink:var(--text);--lf-muted:var(--muted);--lf-line:color-mix(in srgb,var(--muted) 60%,var(--bg2));--lf-radius:12px;--lf-font:var(--body);
   box-sizing:border-box;background:color-mix(in srgb,color-mix(in srgb,var(--bg2) 55%,var(--bg)) 92%,transparent);border:1px solid var(--line);border-radius:20px;padding:28px;box-shadow:0 30px 60px -30px rgba(0,0,0,.55)}
@@ -331,7 +340,7 @@ html.view-open{overflow:hidden}
     <ul class="proof">
         <li>Applied ML since 2016</li><li>Data pipelines, end to end</li><li>AI practitioner</li><li>Engineering and analysis</li><li>Apps and internal tools</li><li>System designer</li>
       </ul>
-    <p style="margin-top:26px"><a class="ghost" href="#biz">See what I do</a></p>
+    <p class="quick"><a class="ghost" href="#biz">See what I do</a><a class="ghost" href="mailto:{{EMAIL}}">Email me</a><a class="ghost" href="#" data-todo="linkedin-url">LinkedIn</a></p>
   </div>
 
   <section class="sec" id="biz" data-mode="store" style="--sec:var(--c1)">
@@ -416,20 +425,18 @@ html.view-open{overflow:hidden}
 
   <section class="sec contact" id="contact" data-mode="hello">
     <div class="col">
-      <div class="contact-intro">
-        <h2>Tell me what you want to stop doing by hand.</h2>
-        <p class="lede">Answer a few short questions and you'll get a reply by email right away. You can also ask for a call.</p>
-        <div class="cta"><a class="btn" href="#start">Tell me what you need</a></div>
-        <p style="margin-top:28px"><a class="demo-link" href="demo/">See this form at work for a sample business</a></p>
-        <div class="reach">
-          <p>Or email <a class="mail" href="mailto:{{EMAIL}}">{{EMAIL}}</a></p>
-          <p><a href="#" data-todo="linkedin-url" style="color:var(--text)">Connect on LinkedIn</a></p>
-        </div>
-      </div>
+      <h2>Let's talk about your business.</h2>
+      <p class="lede">The short form is the quickest way. You get a reply by email right away, and you can ask for a call.</p>
+      <div class="cta"><a class="btn amber" id="slot" href="#start">Tell me what you need</a></div>
+      <ul class="reach">
+        <li><span>Email</span><a href="mailto:{{EMAIL}}">{{EMAIL}}</a></li>
+        <li><span>LinkedIn</span><a href="#" data-todo="linkedin-url">Connect with me</a></li>
+        <li><span>Live demo</span><a href="demo/">See this form at work for a sample business</a></li>
+      </ul>
     </div>
   </section>
 </main>
-<a class="btn dock" id="dock" href="#start" hidden>Tell me what you need</a>
+<a class="btn amber dock" id="dock" href="#start" hidden>Tell me what you need</a>
 <footer class="foot"><span>Ziyue Li, Tampa, Florida</span><a href="https://github.com/feynlee">GitHub</a><a href="#" data-todo="linkedin-url">LinkedIn</a><a href="resume/">Resume</a><a href="privacy/">Privacy</a>{{COOKIELINK}}</footer>
 
 
@@ -772,9 +779,14 @@ card.addEventListener('leadform:sent',()=>{edge.next=1;formState='sent';sizeCard
       wx.strokeStyle=`rgba(${c[0]},${c[1]},${c[2]},${on?.75:.28})`;wx.lineWidth=on?1.4:.8;wx.beginPath();wx.moveTo(sx,sy);wx.quadraticCurveTo(mx,my,x,y);wx.stroke();
       if(reduce)continue;const u=(now*(on?.7:.3)+k/7+i*.13)%1,v=1-u;wx.fillStyle=`rgba(${c[0]},${c[1]},${c[2]},.95)`;wx.beginPath();wx.arc(v*v*sx+2*v*u*mx+u*u*x,v*v*sy+2*v*u*my+u*u*y,on?2.6:1.6,0,6.283);wx.fill();}});})();
 drawOpts();
-// the button at the bottom shows when the first screen and the contact part are both out of view
-const contactEl=document.getElementById('contact'),setDock=()=>{dock.hidden=stage.getBoundingClientRect().bottom>innerHeight*.45||contactEl.getBoundingClientRect().top<innerHeight*.6;};
-addEventListener('scroll',setDock,{passive:true});setDock();
+// One button: it floats at the bottom of the screen, above the cookie message. Near the last section it slides to its place there, and out again on the way up.
+const slot=document.getElementById('slot');let lift=0;
+function setDock(){const q=slot.getBoundingClientRect(),h=innerHeight,cookie=document.getElementById('zl-consent'),want=cookie?cookie.offsetHeight:0;
+  lift+=reduce||Math.abs(want-lift)<1?want-lift:(want-lift)*.2;if(lift!==want)requestAnimationFrame(setDock);
+  const y0=h-lift-q.height-22,x0=(W-q.width)/2,away=q.top-y0,k=reduce?+(away<=0):ease(1-Math.max(0,Math.min(1,away/(h*.38)))),there=away<=0;
+  dock.hidden=stage.getBoundingClientRect().bottom>h*.45&&!there;dock.classList.toggle('set',there);slot.classList.toggle('wait',!there);
+  dock.style.setProperty('--dx',x0+(q.left-x0)*k+'px');dock.style.setProperty('--dy',y0+'px');}
+addEventListener('scroll',setDock,{passive:true});addEventListener('resize',setDock);new MutationObserver(setDock).observe(document.body,{childList:true});document.fonts?.ready.then(setDock);setDock();
 document.querySelectorAll('a[href="#start"]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();scrollTo({top:0});}));
 const NOGRAB='.lf-card,.opts,a,button,input,label,select,textarea,.col,.demo,.venn,.apps,.why,.menu,header,footer';
 addEventListener('pointerdown',e=>{if(e.pointerType==='touch'||e.target.closest(NOGRAB))return;drag={x:e.clientX,y:e.clientY};moved=0;document.body.classList.add('grabbing');});
