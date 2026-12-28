@@ -177,7 +177,7 @@ write(
 
 // ---------- sitemap, robots, llms.txt, CNAME ----------
 const today = new Date().toISOString().slice(0, 10);
-const urls = ['/', '/demo/', ...appIds.map((id) => `/apps/${id}/`), '/privacy/', '/resume/'];
+const urls = ['/', ...appIds.map((id) => `/apps/${id}/`), '/privacy/', '/resume/'];
 write(
   'sitemap.xml',
   `<?xml version="1.0" encoding="UTF-8"?>
@@ -235,7 +235,6 @@ ${data.apps.map(appLine).join('\n')}
 ## Contact
 
 - [Contact form, or book a free 30-minute call](${URL_BASE}/#start)
-- [Live demo](${URL_BASE}/demo/): Send a request to a made-up handyman business and see what the website service does with it.
 - [GitHub](https://github.com/feynlee)
 ${LINKEDIN ? `- [LinkedIn](${LINKEDIN})\n` : ''}
 ## Optional
@@ -362,7 +361,7 @@ ${analyticsSection}
 <p>If you choose a call, the booking step then opens a Google Calendar booking page. You enter your first name, last name and email address there. Google processes this data to run the booking page, and I receive it as a calendar event with a Google Meet link. I use it only to arrange the call, hold it and follow up on it. I keep it for as long as needed for the call and for any work that follows, and then delete it. You can ask me to delete it sooner.</p>
 
 <h2>Demo page</h2>
-<p>The <a href="../demo/">live demo</a> is for a made-up business. What you type there is stored in the same way on Cloudflare. It emails the address you type once for the reply, and once more if you press Job done. Demo requests are deleted after 24 hours. Please use only your own email address.</p>
+<p>The demo page is for a made-up business. What you type there is stored in the same way on Cloudflare. It emails the address you type once for the reply, and once more if you press Job done. Demo requests are deleted after 24 hours. Please use only your own email address.</p>
 
 <h2>Email</h2>
 <p>Replies to the emails from the form pass through the service, so they can be saved with the request. Then they go to my inbox.</p>
@@ -390,14 +389,16 @@ ${analyticsSection}
 write('privacy/index.html', privacyPage);
 
 // ---------- live demo page ----------
-const demoNav = [['#biz', 'Small business'], ['#ai', 'AI &amp; Data'], ['#apps', 'Products'], ['demo/', 'Live demo'], ['#why', 'Why me'], ['#contact', 'Contact']]
-  .map(([h, t]) => h === 'demo/' ? `<a href="./" aria-current="page">${t}</a>` : `<a href="../${h}">${t}</a>`).join('');
+const demoNav = [['#biz', 'Small business'], ['#ai', 'AI &amp; Data'], ['#apps', 'Products'], ['#why', 'Why me'], ['#contact', 'Contact']]
+  .map(([h, t]) => `<a href="../${h}">${t}</a>`).join('');
 const demoPage = `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Live demo | Ziyue Li</title>
+<!-- Not linked from the site for now. Open it by its address. -->
+<meta name="robots" content="noindex">
 <meta name="description" content="Send a request to a made-up handyman business and watch what happens next, first as the customer and then as the owner.">
 <link rel="canonical" href="${URL_BASE}/demo/">
 <meta property="og:type" content="website">

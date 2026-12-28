@@ -42,7 +42,6 @@ Best fit: any business that needs help with AI, data or software, and teams that
 ## Contact
 
 - [Contact form, or book a free 30-minute call](https://ziyuestudio.com/#start)
-- [Live demo](https://ziyuestudio.com/demo/): Send a request to a made-up handyman business and see what the website service does with it.
 - [GitHub](https://github.com/feynlee)
 - [LinkedIn](https://linkedin.com/in/ziyueli)
 
