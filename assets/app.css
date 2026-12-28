@@ -44,7 +44,7 @@ body{min-height:100vh;overflow-x:hidden}
 
 .av-cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px;margin-top:22px}
 .av-cta .av-status,.av-cta .av-btn{margin-top:0}
-@media (min-width:860px){.av-hero:not(.stacked){grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}.av-hero:not(.stacked) .av-shots{justify-content:flex-end}}
+@media (min-width:860px){.av-hero:not(.stacked){grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}.av-hero:not(.stacked) .av-shots{justify-content:center}}
 
 .prose h1{margin-top:18px}
 .prose .lead{margin-top:16px;color:var(--text);font-size:1.12rem}
