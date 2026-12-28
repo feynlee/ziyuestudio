@@ -79,9 +79,22 @@ main{overflow-x:clip}
 .for b{font-weight:500;color:var(--sec,var(--text))}
 
 /* hero */
-.hero h1{font-size:clamp(2.5rem,5vw,4.6rem);max-width:11em}
-.hero .lede{max-width:33em}
-@media (min-width:900px) and (max-width:1199px){.hero .col{max-width:48%}.hero h1{font-size:2.6rem}}
+/* The question sits inside the globe and the answers circle it. A picked answer opens the form, and the particles become its edge. */
+.sec.hero{display:block;padding-block:0}
+.stage{position:relative;height:100vh;height:100svh;min-height:640px;max-width:1280px;margin-inline:auto;text-align:center;scroll-margin-top:0}
+.stage h1{position:absolute;top:104px;left:0;right:0;font-size:clamp(1.75rem,3.5vw,2.9rem);line-height:1.12;max-width:19em;margin-inline:auto}
+.stage h1,.ask,#wires{transition:opacity .4s,visibility .4s}
+.stage.open h1,.stage.open .ask,.stage.open #wires,.stage.going .ask,.stage.going #wires{opacity:0;visibility:hidden}
+#wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.core{position:absolute;left:50%;top:59%;transform:translate(-50%,-50%);width:300px;padding:50px 20px;font-family:var(--display);font-weight:var(--hw);letter-spacing:var(--hls);font-size:clamp(1.6rem,3vw,2.3rem);line-height:1.15;background:radial-gradient(closest-side,var(--bg) 45%,color-mix(in srgb,var(--bg) 70%,transparent) 70%,transparent);pointer-events:none}
+.opts button{position:absolute;left:calc(50% + var(--x)*min(35vw,450px));top:calc(59% + var(--y)*min(24vh,230px));transform:translate(-50%,-50%);width:max-content;max-width:min(270px,27vw);min-height:56px;padding:12px 24px;font-size:1.08rem;line-height:1.3;text-wrap:balance;border:1px solid color-mix(in srgb,var(--muted) 55%,var(--bg2));border-radius:28px;background:color-mix(in srgb,var(--bg2) 90%,transparent);cursor:pointer;transition:border-color .2s,transform .2s}
+.opts button:hover,.opts button:focus-visible,.opts button[aria-pressed="true"]{border-color:var(--c1)}
+.opts button:hover{transform:translate(-50%,-50%) scale(1.04)}
+.hero-intro{max-width:46rem;margin:0 auto;padding:40px 20px 90px;text-align:center}
+.hero-intro .lede{max-width:none;margin-top:0}.hero-intro .proof{justify-content:center}
+.btn.dock{position:fixed;z-index:15;left:50%;bottom:max(22px,env(safe-area-inset-bottom,0px));translate:-50% 0;white-space:nowrap;background:var(--c1);color:var(--on-c1);box-shadow:0 14px 40px -10px rgba(0,0,0,.7);transition:opacity .3s,visibility .3s,transform .3s}
+.btn.dock[hidden]{display:block;opacity:0;visibility:hidden;transform:translateY(20px)}
+:root[data-style="daylight"] .btn.dock{background:#9B5D00}
 .proof{list-style:none;margin:26px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .proof li{font-size:.9rem;padding:6px 12px;border:1px solid var(--line);border-radius:999px;color:var(--text);background:color-mix(in srgb,var(--bg2) 70%,transparent)}
 .morphs{margin-top:26px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
@@ -213,10 +226,11 @@ main{overflow-x:clip}
 .timeline span{padding-left:6px}
 
 .contact h2{max-width:12em;font-size:clamp(2.5rem,5vw,3.9rem)}
-/* the form sits next to the headline, in the right half of the page column */
-.lf-card{flex:none;width:min(480px,47%);margin-left:auto;scroll-margin-top:84px}
-.lf-card.ping{animation:ping .9s ease-out}
-@keyframes ping{30%{box-shadow:0 0 0 5px color-mix(in srgb,var(--c1) 55%,transparent)}}
+/* the open form. Its height follows the step that shows, and the particles draw its edge. */
+.stage .lf-card{position:absolute;left:50%;top:58%;transform:translate(-50%,-50%);width:min(600px,100%);height:76px;padding:0;overflow:hidden;text-align:left;border-radius:38px;opacity:0;visibility:hidden;transition:height .5s cubic-bezier(.3,.9,.3,1),border-radius .5s,opacity .35s,visibility .35s}
+.stage.open .lf-card{opacity:1;visibility:visible;border-radius:26px;border-color:transparent}
+.lf-in-card{padding:28px}.lf-in-card .lf-ok{padding-right:40px}
+.x{position:absolute;z-index:1;right:14px;top:14px;width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:50%;background:none;color:var(--muted);cursor:pointer}.x:hover{color:var(--text)}
 .demo-link{color:var(--c1);font-weight:600;text-underline-offset:4px}
 :root[data-style="daylight"] .demo-link{color:#9B5D00}
 .reach{margin-top:28px;color:var(--muted);display:grid;gap:8px;overflow-wrap:anywhere}
@@ -226,7 +240,9 @@ main{overflow-x:clip}
 :root[data-style="daylight"] .lf-card{--lf-accent:#9B5D00;background:var(--bg2)}
 .lf-fallback{display:grid;gap:16px;justify-items:start}
 .lf-card .fine{margin-top:16px}
-@media (max-width:899px){.sec.hero{flex-direction:column;align-items:stretch;padding-top:84px;gap:18px}.hero .col{display:contents}.hero .col>*{order:2;margin-block:0;width:100%;max-width:580px;margin-inline:auto}.hero .col>h1{order:0;font-size:clamp(1.9rem,8.4vw,2.6rem);text-shadow:0 0 18px var(--bg),0 0 6px var(--bg)}.hero .lf-card{order:1}.hero .proof{display:none}.lf-card{flex:none;width:100%;margin-inline:auto;max-width:580px;padding:22px 16px}}
+@media (max-width:699px){.stage h1{top:76px}.core{top:36.5%;width:220px;padding:36px 10px}.opts{position:absolute;left:0;right:0;bottom:18px;display:grid;gap:7px}.opts button{position:static;transform:none;width:auto;max-width:none;min-height:46px;padding:8px 16px;font-size:1rem;border-radius:99px}.opts button:hover{transform:none}.lf-in-card{padding:20px 18px}}
+@media (max-width:699px) and (max-height:779px){.stage{min-height:740px}.stage h1{font-size:1.6rem}}
+@media (prefers-reduced-motion:reduce){.stage *,.dock{transition:none!important}}
 .mail{user-select:all}
 .fine{margin-top:12px;font-size:.82rem;color:var(--muted)}
 .fine a{color:var(--text)}
@@ -290,26 +306,35 @@ html.view-open{overflow:hidden}
 
 <main>
   <section class="sec hero" id="hero" data-mode="globe">
-    <div class="col">
+    <div class="stage" id="start">
       <h1>Ten years of machine learning and data pipelines, now building for your business.</h1>
-      <p class="lede">I'm Ziyue Li, an independent technology consultant and software developer in Tampa. Small businesses hire me to find where <strong>technology and AI</strong> can save them time and money, and to help them set it up. Larger companies bring me in <strong>on contract</strong> for AI, machine learning and data pipeline work.</p>
-      <ul class="proof">
-        <li>Applied ML since 2016</li><li>Data pipelines, end to end</li><li>AI practitioner</li><li>Engineering and analysis</li><li>Apps and internal tools</li><li>System designer</li>
-      </ul>
-      <div class="cta"><a class="btn" href="#start" data-lead-book>Book a 30-minute call</a><a class="ghost" href="#biz">See what I do</a></div>
-      <p class="fine">Booking uses Google Calendar. <a href="privacy/">Privacy</a></p>
-    </div>
-    <div class="lf-card" id="start">
-      <div data-lead-form="ziyuestudio">
-        <div class="lf-fallback">
-          <p>Send me a few lines by email, or pick a time for a 30-minute call.</p>
-          <a class="btn" href="mailto:ziyueli.business@gmail.com">Email me</a>
-          <a class="ghost" href="https://calendar.app.google/rnUERQypoLeDZwRb8" target="_blank" rel="noopener">Pick a time on Google Calendar</a>
-        </div>
+      <canvas id="wires" aria-hidden="true"></canvas>
+      <div class="ask">
+        <p class="core" id="askq">What do you need?</p>
+        <div class="opts" id="opts" role="group" aria-labelledby="askq"></div>
       </div>
-      <p class="fine">I use your details only to answer you. <a href="privacy/">Privacy</a></p>
+      <!-- the form from the website service. It stays closed until the visitor picks an answer. -->
+      <div class="lf-card" id="card"><div class="lf-in-card">
+        <button class="x" type="button" id="cardx" aria-label="Close the form"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        <div data-lead-form="ziyuestudio">
+          <div class="lf-fallback">
+            <p>The form is not available right now. Send me a few lines by email, or pick a time for a 30-minute call.</p>
+            <a class="btn" href="mailto:ziyueli.business@gmail.com">Email me</a>
+            <a class="ghost" href="https://calendar.app.google/rnUERQypoLeDZwRb8" target="_blank" rel="noopener">Pick a time on Google Calendar</a>
+          </div>
+        </div>
+        <p class="fine">I use your details only to answer you. <a href="privacy/">Privacy</a></p>
+      </div></div>
+      <noscript><style>.stage .lf-card{visibility:visible!important;opacity:1!important;height:auto!important}.ask{display:none}</style></noscript>
     </div>
   </section>
+  <div class="hero-intro">
+    <p class="lede">I'm Ziyue Li, an independent technology consultant and software developer in Tampa. Small businesses hire me to find where <strong>technology and AI</strong> can save them time and money, and to help them set it up. Larger companies bring me in <strong>on contract</strong> for AI, machine learning and data pipeline work.</p>
+    <ul class="proof">
+        <li>Applied ML since 2016</li><li>Data pipelines, end to end</li><li>AI practitioner</li><li>Engineering and analysis</li><li>Apps and internal tools</li><li>System designer</li>
+      </ul>
+    <p style="margin-top:26px"><a class="ghost" href="#biz">See what I do</a></p>
+  </div>
 
   <section class="sec" id="biz" data-mode="store" style="--sec:var(--c1)">
     <div class="col">
@@ -395,8 +420,8 @@ html.view-open{overflow:hidden}
     <div class="col">
       <div class="contact-intro">
         <h2>Tell me what you want to stop doing by hand.</h2>
-        <p class="lede">Answer a few short questions and you'll get a reply by email right away, or you can pick a time to talk.</p>
-        <div class="cta"><a class="btn" href="#start">Start the form</a><a class="ghost" href="#start" data-lead-book>Book a 30-minute call</a></div>
+        <p class="lede">Answer a few short questions and you'll get a reply by email right away. You can also ask for a call.</p>
+        <div class="cta"><a class="btn" href="#start">Tell me what you need</a></div>
         <p style="margin-top:28px"><a class="demo-link" href="demo/">See this form at work for a sample business</a></p>
         <div class="reach">
           <p>Or email <a class="mail" href="mailto:ziyueli.business@gmail.com">ziyueli.business@gmail.com</a></p>
@@ -406,6 +431,7 @@ html.view-open{overflow:hidden}
     </div>
   </section>
 </main>
+<a class="btn dock" id="dock" href="#start" hidden>Tell me what you need</a>
 <footer class="foot"><span>Ziyue Li, Tampa, Florida</span><a href="https://github.com/feynlee">GitHub</a><a href="https://linkedin.com/in/ziyueli" rel="me">LinkedIn</a><a href="resume/">Resume</a><a href="privacy/">Privacy</a><a href="#" data-cookie-settings>Cookie settings</a></footer>
 
 
@@ -434,10 +460,18 @@ let FX='threads',drag=null,uYaw=0,uTilt=0,vYaw=0,vTilt=0,near=[];
 let W=0,H=0,D=1,N=0,P=[],mode='',pointer={x:-999,y:-999},pulses=[],packets=[],hubs=[];
 const rnd=(a,b)=>a+Math.random()*(b-a);
 const view={yaw:0,tilt:.2};
-const SWAY={globe:{spin:.18,tilt:.3},store:{base:-.18,sway:.3,tilt:.36},neural:{base:.5,sway:.45,tilt:.2},laptop:{base:.35,sway:.45,tilt:.3},pipeline:{base:-.15,sway:.22,tilt:.08},
+const SWAY={edge:{base:0,sway:.02,tilt:0},globe:{spin:.18,tilt:.3},store:{base:-.18,sway:.3,tilt:.36},neural:{base:.5,sway:.45,tilt:.2},laptop:{base:.35,sway:.45,tilt:.3},pipeline:{base:-.15,sway:.22,tilt:.08},
   chart:{base:.25,sway:.2,tilt:.12},phone:{base:-.5,sway:.55,tilt:.1},venn:{base:0,sway:.38,tilt:.1,hold:4.5},timeline:{base:.15,sway:.2,tilt:.1},detector:{base:.55,sway:.5,tilt:.22},hello:{base:0,sway:.18,tilt:.05}};
 // On a wide screen the shape sits in the right half of the same centered 1280px column as the text.
-function frame(){const wide=W>=900,col=Math.min(1280,W-2*Math.max(32,Math.min(80,W*.055)));return{cx:wide?W/2+col*.255:W*.5,cy:wide?H*.52:H*.25,s:wide?Math.min(col*.192,H*.34):Math.min(W*.4,H*.18)};}
+function sideFrame(){const wide=W>=900,col=Math.min(1280,W-2*Math.max(32,Math.min(80,W*.055)));return{cx:wide?W/2+col*.255:W*.5,cy:wide?H*.52:H*.25,s:wide?Math.min(col*.192,H*.34):Math.min(W*.4,H*.18)};}
+// On the first screen the shape follows the form: the globe behind the question, or the edge of the open form.
+let heroShape='globe',edge={w:600,h:400,r:26,done:.34};const cur={};
+function frame(){const side=sideFrame(),hero=!prevSec||prevSec==='hero',r=hero&&stage?stage.getBoundingClientRect():null;let t=side,lock=0;
+  if(r&&heroShape==='edge'){const b=card.getBoundingClientRect();t={cx:b.left+b.width/2,cy:b.top+b.height/2,s:100};lock=1;}
+  else if(r)t=W>=700?{cx:W/2,cy:r.height*.59,s:Math.min(r.height*.2,W*.17)}:{cx:W/2,cy:r.height*.365,s:Math.min(r.height*.117,W*.3)};
+  if(cur.s==null||reduce)Object.assign(cur,t);
+  const k=lock?.35:.1;for(const q of['cx','cy','s'])cur[q]+=(t[q]-cur[q])*k;
+  cur.y=cur.cy+(r&&!lock?r.top:0);return{cx:cur.cx,cy:cur.y,s:cur.s};}
 const S=512,off=document.createElement('canvas');off.width=off.height=S;const g=off.getContext('2d',{willReadFrequently:true});
 const R='#f00',G='#0f0',B='#00f';
 const fontOf=()=>getComputedStyle(document.documentElement).getPropertyValue('--display').trim()||'sans-serif';
@@ -505,6 +539,15 @@ function build(parts,n){const tot=parts.reduce((a,p)=>a+p.w,0),out=[];
   while(out.length<n)out.push(pickOf(out).slice());out.length=n;
   for(let i=out.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[out[i],out[j]]=[out[j],out[i]];}return out;}
 const MODEL={
+  // the glowing edge of the open form. The amber part shows how far the visitor is.
+  edge(n){const o=[],w=edge.w+10,h=edge.h+10,r=edge.r,sw=w-2*r,sh=h-2*r,q=1.5708*r,per=2*sw+2*sh+4*q,U=100;
+    // straight and round pieces in order, clockwise from the top left: length, then a point on it with its direction
+    const line=(x,y,tx,ty)=>u=>[x+tx*u,y+ty*u,tx,ty],turn=(x,y,a0)=>u=>{const a=a0+u/r;return[x+Math.cos(a)*r,y+Math.sin(a)*r,-Math.sin(a),Math.cos(a)];};
+    const L=[[sw,line(-sw/2,-h/2,1,0)],[q,turn(sw/2,-sh/2,-1.5708)],[sh,line(w/2,-sh/2,0,1)],[q,turn(sw/2,sh/2,0)],[sw,line(sw/2,h/2,-1,0)],[q,turn(-sw/2,sh/2,1.5708)],[sh,line(-w/2,sh/2,0,-1)],[q,turn(-sw/2,-sh/2,3.1416)]];
+    for(let i=0;i<n;i++){const t=(i+Math.random())/n;let d=(t*per+sw/2)%per,k=0;while(k<7&&d>=L[k][0])d-=L[k++][0];const[x,y,tx,ty]=L[k][1](d),nx=ty,ny=-tx;
+      const far=Math.random(),g=far<.6?Math.random()*5:far<.9?Math.random()**2*46:Math.random()**2*150,fl=far<.6?.12:.3;
+      o.push([(x+nx*g)/U,(y+ny*g)/U,(Math.random()-.5)*.1,t<edge.done?0:i%2+1,nx*.4,ny*.4,0,tx*fl,ty*fl,0]);}
+    return o;},
   // the small-business scene: website, app, data store and revenue chart, joined by pipes that carry moving data
   store(n){const Y0=.2,FL=.46+Y0;
     const xf=(arr,sc,yaw,t,g)=>{const c=Math.cos(yaw),s_=Math.sin(yaw);return arr.map(r=>[(r[0]*c+r[2]*s_)*sc+t[0],r[1]*sc+t[1],(-r[0]*s_+r[2]*c)*sc+t[2],r[3],(r[4]*c+r[6]*s_)*sc*.9+g[0],r[5]*sc*.9+g[1],(-r[4]*s_+r[6]*c)*sc*.9+g[2],0,0,0]);};
@@ -615,6 +658,7 @@ const ease=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
 const wrapA=a=>Math.atan2(Math.sin(a),Math.cos(a));
 function step(now){const t=now/1000,f=frame(),M=SWAY[mode]||SWAY.globe;
   if(!reduce){if(M.spin)view.yaw+=M.spin/60;else if(M.hold){const e=t-modeT0-M.hold,A=Math.max(0,Math.min(1,e/3)),want=M.base+M.sway*A*Math.sin(Math.max(0,e)*.45);view.yaw+=wrapA(want-view.yaw)*.08;view.tilt+=(M.tilt*A-view.tilt)*.08;}else{const want=M.base+M.sway*Math.sin(t*.45);view.yaw+=wrapA(want-view.yaw)*.04;}if(!M.hold)view.tilt+=(M.tilt-view.tilt)*.04;}else{view.yaw=M.base||0;view.tilt=M.tilt;}
+  if(mode==='edge'){view.yaw=wrapA(view.yaw)*.86;view.tilt*=.86;}
   if(!drag){uYaw+=vYaw;uTilt+=vTilt;vYaw*=.95;vTilt*=.95;uYaw*=.985;uTilt*=.97;}
   const zk=(M.hold&&!reduce)?Math.max(0,Math.min(1,(t-modeT0-M.hold+.4)/3.2)):1;
   const Y_=view.yaw+uYaw,T_=Math.max(-1.2,Math.min(1.2,view.tilt+uTilt));
@@ -671,22 +715,69 @@ function step(now){const t=now/1000,f=frame(),M=SWAY[mode]||SWAY.globe;
     for(let h=0;h<hubs.length;h+=4){const p=P[hubs[h]];if(!p.q)continue;const c=CAT[p.c];cx.strokeStyle=`rgba(${c[0]},${c[1]},${c[2]},${(GLOW?.16:.24)*thrF})`;cx.beginPath();cx.moveTo(pointer.x,pointer.y);cx.lineTo(p.sx,p.sy);cx.stroke();}
     cx.globalAlpha=thrF;cx.fillStyle=GLOW?'rgba(255,255,255,.95)':`rgb(${INK})`;cx.beginPath();cx.arc(pointer.x,pointer.y,3.2,0,6.283);cx.fill();cx.globalAlpha=1;}
   cx.globalCompositeOperation='source-over';
-  // the hero cycles through shapes on its own
-  if(heroAuto&&!reduce&&now-lastCycle>4800){lastCycle=now;cycleI=(cycleI+1)%CYCLE.length;setMode(CYCLE[cycleI],false,true);}
   if(pairAuto&&!reduce&&now-lastApps>4200){lastApps=now;const pr=PAIRS[pairAuto];setMode(mode===pr[0]?pr[1]:pr[0],false,true);}
   requestAnimationFrame(step);}
-const CYCLE=['globe','laptop','neural','phone','store','chart'];let cycleI=0,lastCycle=performance.now(),heroAuto=true,pairAuto='',lastApps=performance.now(),prevSec='';const PAIRS={apps:['phone','laptop'],ai:['neural','pipeline']};
+let pairAuto='',lastApps=performance.now(),prevSec='';const PAIRS={apps:['phone','laptop'],ai:['neural','pipeline']};
+const stage=document.getElementById('start'),card=document.getElementById('card');
 resize();addEventListener('resize',resize);requestAnimationFrame(step);
 (document.fonts&&document.fonts.ready||Promise.resolve()).then(()=>{for(const k in cache)delete cache[k];});
 addEventListener('pointermove',e=>{pointer.x=e.clientX;pointer.y=e.clientY},{passive:true});
 document.addEventListener('pointerleave',()=>{pointer.x=pointer.y=-999});
-addEventListener('click',e=>{if(moved>6)return;if(e.target.closest('a,button,input,label,.demo,.venn,.apps,.why'))return;pulses.push({x:e.clientX,y:e.clientY,t:performance.now()});});
+addEventListener('click',e=>{if(moved>6)return;if(e.target.closest('.lf-card,a,button,input,label,.demo,.venn,.apps,.why'))return;pulses.push({x:e.clientX,y:e.clientY,t:performance.now()});});
 let moved=0;
 function syncApart(){const b=document.getElementById('apart');if(b){b.textContent=Et>.5?'Put it together':'Take it apart';b.setAttribute('aria-pressed',Et>.5);}}
 function toggleApart(){Et=Et>.5?0:1;holdE=0;syncApart();}
-// Every "book" or "contact" button jumps to the form. The form lights up for a moment, so it is clear where to go.
-document.querySelectorAll('a[href="#start"]').forEach(b=>b.addEventListener('click',()=>{const c=document.getElementById('start');c.classList.remove('ping');void c.offsetWidth;c.classList.add('ping');if(matchMedia('(pointer:fine)').matches)setTimeout(()=>c.querySelector('.lf-page:not([hidden]) input,.lf-page:not([hidden]) select')?.focus({preventScroll:true}),500);}));
-const NOGRAB='.lf-card,a,button,input,label,select,textarea,.col,.demo,.venn,.apps,.why,.menu,header,footer';
+
+/* ---------- the question in the globe, and the form it opens ---------- */
+const OPTS=['A website for my business','Automation, such as follow-ups and invoices','AI or data work','Consulting','An app','Something else'];
+const opts=document.getElementById('opts'),wires=document.getElementById('wires'),wx=wires.getContext('2d'),dock=document.getElementById('dock'),inner=card.firstElementChild;
+let hot=-1,picked='',formApi=null,formState='wait',list=OPTS;
+const shapeOf=t=>/website/i.test(t)?'laptop':/automat/i.test(t)?'store':/\bAI\b|data/.test(t)?'neural':/consult/i.test(t)?'venn':/\bapp/i.test(t)?'phone':'globe';
+function drawOpts(){hot=-1;const rows=Math.ceil(list.length/2);opts.replaceChildren(...list.map((t,i)=>{const b=document.createElement('button'),row=Math.floor(i/2),y=rows>1?row/(rows-1)*2-1:0;b.type='button';b.textContent=t;b.setAttribute('aria-pressed',String(t===picked));
+  b.style.setProperty('--x',(i%2?1:-1)*(1-.12*Math.abs(y)));b.style.setProperty('--y',y);
+  b.addEventListener('pointerenter',()=>{hot=i;});b.addEventListener('pointerleave',()=>{hot=-1;});b.addEventListener('focus',()=>{hot=i;});b.addEventListener('blur',()=>{hot=-1;});
+  b.addEventListener('click',()=>pickOpt(t));return b;}));}
+const redrawEdge=()=>{for(const k in cache)if(k.startsWith('edge'))delete cache[k];heroShape='edge';if(!prevSec||prevSec==='hero')setMode('edge',true);};
+let sizeT=0;
+function sizeCard(){if(!stage.classList.contains('open'))return;const h=inner.offsetHeight+2,moved=Math.abs(h-edge.h)>2||card.offsetWidth!==edge.w;
+  card.style.height=h+'px';card.style.top=Math.max(stage.clientHeight*.5,h/2+96)+'px';stage.style.minHeight=h+150+'px';
+  if(moved||heroShape!=='edge'||edge.next!==edge.done){edge={...edge,w:card.offsetWidth,h,done:edge.next??edge.done};edge.next=edge.done;clearTimeout(sizeT);sizeT=setTimeout(redrawEdge,40);}}
+new ResizeObserver(sizeCard).observe(inner);addEventListener('resize',sizeCard);
+// Focus waits for the next moment, because a hidden element cannot take it.
+const focusSoon=f=>setTimeout(()=>f()?.focus({preventScroll:true}),250);
+function openCard(){stage.classList.add('open');sizeCard();focusSoon(()=>picked===formApi?.other?card.querySelector('.lf-page:not([hidden]) .lf-in:not([disabled]):not(select)'):card.querySelector('.lf-page:not([hidden]) .lf-title,.lf-ok,.lf-fallback a'));}
+function closeCard(focus){clearTimeout(sizeT);stage.classList.remove('open');stage.style.minHeight='';card.style.height=card.style.top='';heroShape='globe';if(!prevSec||prevSec==='hero')setMode('globe',true);drawOpts();scrollTo({top:0});
+  if(focus)focusSoon(()=>opts.querySelector('[aria-pressed=true]')||opts.firstElementChild);}
+function pickOpt(t){picked=t;scrollTo({top:0});pulses.push({x:cur.cx,y:cur.y,t:performance.now()});opts.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.textContent===t)));
+  if(formState==='wait')return; // the form opens as soon as it is here
+  if(formState==='ready'){
+    // the globe turns into the thing they picked for a moment, and then into the edge of the form
+    formApi.choose(t);const show=shapeOf(t);if(reduce||show==='globe'){openCard();return;}
+    heroShape=show;setMode(show,true);stage.classList.add('going');setTimeout(()=>{stage.classList.remove('going');openCard();},1500);
+  }else openCard();}
+document.getElementById('cardx').addEventListener('click',()=>closeCard(true));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&stage.classList.contains('open')&&card.contains(document.activeElement))closeCard(true);});
+card.addEventListener('leadform:ready',e=>{formApi=e.detail;formState='ready';if(e.detail.services.length&&e.detail.services.join()!==list.join()){list=e.detail.services;drawOpts();}if(picked&&list.includes(picked))pickOpt(picked);});
+card.addEventListener('leadform:failed',()=>{formState='failed';if(picked)openCard();});
+addEventListener('load',()=>setTimeout(()=>{if(formState==='wait'){formState='failed';if(picked)openCard();}},6000));
+card.addEventListener('leadform:step',e=>{edge.next=e.detail.step/e.detail.of*.999;
+  // Back from step 2 goes to the choices around the globe. "Something else" keeps its box to type in.
+  if(e.detail.step===1&&formState==='ready'&&stage.classList.contains('open')&&picked!==formApi.other)closeCard(true);else sizeCard();});
+card.addEventListener('leadform:sent',()=>{edge.next=1;formState='sent';sizeCard();scrollTo({top:0});});
+// lines from each answer to the globe, with small dots that travel in
+(function wireLoop(){requestAnimationFrame(wireLoop);const r=wires.getBoundingClientRect();if(r.bottom<0||stage.classList.contains('open')||stage.classList.contains('going')||!P.length)return;
+  const w=Math.round(r.width*D),h=Math.round(r.height*D);if(wires.width!==w)wires.width=w;if(wires.height!==h)wires.height=h;wx.setTransform(D,0,0,D,0,0);wx.clearRect(0,0,r.width,r.height);
+  const now=performance.now()/1000,phone=W<700,gx=cur.cx-r.left,gy=cur.y-r.top;
+  [...opts.children].forEach((b,i)=>{if(phone&&i)return;const q=b.getBoundingClientRect(),by=q.top+q.height/2-r.top,bx=q.left+q.width/2-r.left,c=CAT[i%3],on=hot===i,n=phone?9:7,ex=bx+Math.sign(gx-bx)*q.width/2;
+    for(let k=0;k<n;k++){const p=P[hubs[(i*37+k*11)%hubs.length]];if(!p||!p.q)continue;const sx=phone?q.left-r.left+q.width*(k+.5)/n:ex,sy=phone?q.top-r.top:by,x=p.sx-r.left,y=p.sy-r.top,mx=(sx+x)/2,my=(sy+y)/2+(phone?0:(sy-gy)*.35);
+      wx.strokeStyle=`rgba(${c[0]},${c[1]},${c[2]},${on?.75:.28})`;wx.lineWidth=on?1.4:.8;wx.beginPath();wx.moveTo(sx,sy);wx.quadraticCurveTo(mx,my,x,y);wx.stroke();
+      if(reduce)continue;const u=(now*(on?.7:.3)+k/7+i*.13)%1,v=1-u;wx.fillStyle=`rgba(${c[0]},${c[1]},${c[2]},.95)`;wx.beginPath();wx.arc(v*v*sx+2*v*u*mx+u*u*x,v*v*sy+2*v*u*my+u*u*y,on?2.6:1.6,0,6.283);wx.fill();}});})();
+drawOpts();
+// the button at the bottom shows when the first screen and the contact part are both out of view
+const contactEl=document.getElementById('contact'),setDock=()=>{dock.hidden=stage.getBoundingClientRect().bottom>innerHeight*.45||contactEl.getBoundingClientRect().top<innerHeight*.6;};
+addEventListener('scroll',setDock,{passive:true});setDock();
+document.querySelectorAll('a[href="#start"]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();scrollTo({top:0});}));
+const NOGRAB='.lf-card,.opts,a,button,input,label,select,textarea,.col,.demo,.venn,.apps,.why,.menu,header,footer';
 addEventListener('pointerdown',e=>{if(e.pointerType==='touch'||e.target.closest(NOGRAB))return;drag={x:e.clientX,y:e.clientY};moved=0;document.body.classList.add('grabbing');});
 addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;moved+=Math.abs(dx)+Math.abs(dy);drag={x:e.clientX,y:e.clientY};vYaw=dx*.006;vTilt=dy*.004;uYaw+=vYaw;uTilt+=vTilt;},{passive:true});
 addEventListener('pointerup',()=>{drag=null;document.body.classList.remove('grabbing');});
@@ -695,7 +786,7 @@ try{const f=localStorage.getItem('zl-fx');if(['lens','swirl','threads'].includes
 document.getElementById('apart')?.addEventListener('click',toggleApart);
 addEventListener('dblclick',e=>{if(!e.target.closest(NOGRAB))toggleApart();});
 let manual=false;
-document.querySelectorAll('.morphs button').forEach(b=>b.addEventListener('click',()=>{manual=true;heroAuto=false;way=1;setMode(b.dataset.m);}));
+document.querySelectorAll('.morphs button').forEach(b=>b.addEventListener('click',()=>{manual=true;way=1;setMode(b.dataset.m);}));
 document.querySelectorAll('.pairmorph button').forEach(b=>b.addEventListener('click',()=>{pairAuto='';}));
 const secs=[...document.querySelectorAll('.sec')],links=[...document.querySelectorAll('.menu a')];
 const tint={biz:'var(--c1)',ai:'var(--c2)',apps:'var(--c3)',why:'var(--text)',contact:'var(--text)'};
@@ -706,9 +797,7 @@ addEventListener('resize',()=>{cols.forEach(c=>c&&(c.dataset.o=''));depth();});
 function onScroll(){const y=scrollY,dy=y-lastY;lastY=y;if(dy){way=dy>0?1:-1;scrollPush=Math.max(-.2,Math.min(.2,scrollPush+dy*.0009));}
   depth();
   let best=null,bd=1e9;for(const s of secs){const r=s.getBoundingClientRect();const d=Math.abs(r.top+r.height/2-innerHeight/2);if(d<bd){bd=d;best=s;}}
-  // On phones the first screen is all text and form, so the 3D shape goes faint behind it.
-  cv.style.transition='opacity .4s';cv.style.opacity=best.id==='hero'&&innerWidth<900?.28:1;
-  if(best.id==='hero'){if(!manual){if(!heroAuto){lastCycle=performance.now();cycleI=0;if(mode!=='globe')setMode('globe');}heroAuto=true;}}else{manual=false;heroAuto=false;if(!(PAIRS[best.id]&&PAIRS[best.id].includes(mode)))setMode(best.dataset.mode);}
+  if(best.id==='hero'){if(!manual&&mode!==heroShape){prevSec='hero';setMode(heroShape);}}else{manual=false;if(!(PAIRS[best.id]&&PAIRS[best.id].includes(mode)))setMode(best.dataset.mode);}
   if(PAIRS[best.id]){if(prevSec!==best.id){pairAuto=best.id;lastApps=performance.now();}}else pairAuto='';
   prevSec=best.id;
   links.forEach(a=>{const on=a.dataset.for===best.id;a.classList.toggle('here',on);if(on)a.style.setProperty('--cur',tint[best.id]||'var(--text)');});}
