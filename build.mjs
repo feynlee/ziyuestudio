@@ -12,7 +12,7 @@ const URL_BASE = (process.env.SITE_URL || cfg.url).replace(/\/$/, '');
 const EMAIL = process.env.CONTACT_EMAIL || cfg.email;
 const LINKEDIN = cfg.linkedin || '';
 const GA4 = process.env.GA4_ID || cfg.ga4 || '';
-const BOOKING = cfg.booking || '#contact';
+const BOOKING = cfg.booking || '#start';
 const SERVICE = (cfg.service || '').replace(/\/$/, '');
 
 const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -236,7 +236,7 @@ ${data.apps.map(appLine).join('\n')}
 
 ## Contact
 
-- [Contact form, or book a free 30-minute call](${URL_BASE}/#contact)
+- [Contact form, or book a free 30-minute call](${URL_BASE}/#start)
 - [Live demo](${URL_BASE}/demo/): Send a request to a made-up handyman business and see what the website service does with it.
 - [GitHub](https://github.com/feynlee)
 ${LINKEDIN ? `- [LinkedIn](${LINKEDIN})\n` : ''}
@@ -292,7 +292,7 @@ if (GA4) {
     box.setAttribute('aria-label', 'Cookie choice');
     box.style.cssText = 'position:fixed;z-index:90;left:0;right:0;bottom:0;padding:0 0 env(safe-area-inset-bottom,0px);background:var(--bg2,#151B33);color:var(--text,#E8EBF4);border-top:1px solid var(--line,#2A3354);font:.92rem/1.5 var(--body,system-ui,sans-serif);box-shadow:0 -10px 30px -14px rgba(0,0,0,.5)';
     var btn = 'cursor:pointer;font:inherit;font-weight:600;padding:8px 18px;border-radius:999px;border:1px solid var(--text,#E8EBF4);';
-    box.innerHTML = '<style>@media (max-width:899px){#zl-consent>div{padding-left:max(16px,env(safe-area-inset-left,0px)) !important;padding-right:max(16px,env(safe-area-inset-right,0px)) !important}}</style><div style="box-sizing:border-box;padding:12px max(clamp(32px,5.5vw,80px),calc((100% - 1280px) / 2));display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 24px"><p style="margin:0;flex:1 1 320px">Is it okay if I use Google Analytics cookies? They show me which pages are useful. They use an anonymous ID for each browser, not your name or email. No ads. <a href="' + root + 'privacy/" style="color:inherit">Details</a></p><div style="display:flex;gap:10px"><button type="button" data-a="yes" style="' + btn + 'background:var(--text,#E8EBF4);color:var(--bg,#0E1326)">Accept</button><button type="button" data-a="no" style="' + btn + 'background:transparent;color:var(--text,#E8EBF4)">Decline</button></div></div>';
+    box.innerHTML = '<style>@media (max-width:899px){#zl-consent>div{padding-left:max(16px,env(safe-area-inset-left,0px)) !important;padding-right:max(16px,env(safe-area-inset-right,0px)) !important}}</style><div style="box-sizing:border-box;padding:12px max(clamp(32px,5.5vw,80px),calc((100% - 1280px) / 2));display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 24px"><p style="margin:0;flex:1 1 320px">This website uses cookies to analyze traffic and improve your experience. By clicking &quot;Accept&quot;, you agree to the use of analytics cookies. <a href="' + root + 'privacy/" style="color:inherit">Privacy Policy</a></p><div style="display:flex;gap:10px"><button type="button" data-a="yes" style="' + btn + 'background:var(--text,#E8EBF4);color:var(--bg,#0E1326)">Accept</button><button type="button" data-a="no" style="' + btn + 'background:transparent;color:var(--text,#E8EBF4)">Decline</button></div></div>';
     box.addEventListener('click', function (e) {
       var a = e.target && e.target.getAttribute && e.target.getAttribute('data-a');
       if (!a) return;
@@ -357,7 +357,7 @@ ${analyticsSection}
 <p>I count page visits with my own counter, which runs on Cloudflare. It records the day, the site you came from, and taps on a phone number. It sets no cookies and stores no IP address. Your IP address is used in a short-lived scrambled form to stop spam.</p>
 
 <h2>Contact form</h2>
-<p>The form asks for your name and email address. It can also take your business or website, a message, what you are interested in, how you found me, and whether you want a call. It is stored in a database on Cloudflare. A reply email is sent to you through Resend or my Gmail. I use these details only to answer you and to follow up.</p>
+<p>The form asks for your name, email address, what you are interested in, your type of business and your website. It can also take a phone number, a message, how you found me, and whether you want a call. Each step is saved when you press Next. If you stop early, I keep the steps you finished and may write to you once about them. The details are stored in a database on Cloudflare. A reply email is sent to you through Resend or my Gmail. I use these details only to answer you and to follow up.</p>
 <p>Spam is deleted after 30 days. Personal details are deleted after 2 years, or sooner if you ask. The legal basis is taking steps at your request before an agreement, and my interest in answering enquiries.</p>
 
 <h2>Booking a call</h2>
@@ -476,7 +476,7 @@ main.dm-wrap{padding-top:28px;padding-bottom:64px}
 <div class="dm-card dm-form">
 <p class="dm-biz">Palm &amp; Pine Handyman</p>
 <p class="dm-sub">Request a visit</p>
-<div data-lead-form="demo"><div class="dm-fallback"><p>The demo form is not available right now. It needs JavaScript and my form service.</p><p>Please try again later, or <a href="../#contact">get in touch with me</a>.</p></div></div>
+<div data-lead-form="demo"><div class="dm-fallback"><p>The demo form is not available right now. It needs JavaScript and my form service.</p><p>Please try again later, or <a href="../#start">get in touch with me</a>.</p></div></div>
 <p class="dm-note">We email you once for the reply, and once more if you press Job done. Demo requests are deleted after 24 hours. <a href="../privacy/">Privacy</a></p>
 </div>
 <section class="dm-card dm-log" aria-labelledby="dm-title">
@@ -488,7 +488,7 @@ main.dm-wrap{padding-top:28px;padding-bottom:64px}
 <li class="later"><span class="dm-time">Next</span><div><b>Your turn as the owner</b><small>Book it, send a pretend invoice, and pay it with pretend money.</small></div></li>
 </ol>
 <p class="dm-state" id="dm-state" role="status"></p>
-<div class="dm-actions"><a class="dm-btn main" id="dm-panel" role="link" aria-disabled="true">Open the owner panel</a><a class="dm-btn" href="../#contact">I want this for my business</a></div>
+<div class="dm-actions"><a class="dm-btn main" id="dm-panel" role="link" aria-disabled="true">Open the owner panel</a><a class="dm-btn" href="../#start">I want this for my business</a></div>
 </section>
 </div>
 </main>

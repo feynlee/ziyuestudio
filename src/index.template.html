@@ -79,6 +79,7 @@ main{overflow-x:clip}
 /* hero */
 .hero h1{font-size:clamp(2.5rem,5vw,4.6rem);max-width:11em}
 .hero .lede{max-width:33em}
+@media (min-width:900px) and (max-width:1199px){.hero .col{max-width:48%}.hero h1{font-size:2.6rem}}
 .proof{list-style:none;margin:26px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .proof li{font-size:.9rem;padding:6px 12px;border:1px solid var(--line);border-radius:999px;color:var(--text);background:color-mix(in srgb,var(--bg2) 70%,transparent)}
 .morphs{margin-top:26px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
@@ -210,18 +211,20 @@ main{overflow-x:clip}
 .timeline span{padding-left:6px}
 
 .contact h2{max-width:12em;font-size:clamp(2.5rem,5vw,3.9rem)}
-.contact .col{max-width:none;display:flex;flex-wrap:wrap;gap:32px clamp(32px,5vw,80px);align-items:flex-start}
-.contact-intro,.lf-card{flex:1 1 360px;min-width:0}
+/* the form sits next to the headline, in the right half of the page column */
+.lf-card{flex:none;width:min(480px,47%);margin-left:auto;scroll-margin-top:84px}
+.lf-card.ping{animation:ping .9s ease-out}
+@keyframes ping{30%{box-shadow:0 0 0 5px color-mix(in srgb,var(--c1) 55%,transparent)}}
 .demo-link{color:var(--c1);font-weight:600;text-underline-offset:4px}
 :root[data-style="daylight"] .demo-link{color:#9B5D00}
 .reach{margin-top:28px;color:var(--muted);display:grid;gap:8px;overflow-wrap:anywhere}
 /* the form from the website service (form.js) takes its colors from these variables */
 .lf-card{--lf-accent:var(--c1);--lf-accent-ink:var(--on-c1);--lf-field:var(--bg2);--lf-ink:var(--text);--lf-muted:var(--muted);--lf-line:color-mix(in srgb,var(--muted) 60%,var(--bg2));--lf-radius:12px;--lf-font:var(--body);
-  box-sizing:border-box;background:color-mix(in srgb,var(--bg2) 55%,var(--bg));border:1px solid var(--line);border-radius:20px;padding:28px}
+  box-sizing:border-box;background:color-mix(in srgb,color-mix(in srgb,var(--bg2) 55%,var(--bg)) 92%,transparent);border:1px solid var(--line);border-radius:20px;padding:28px;box-shadow:0 30px 60px -30px rgba(0,0,0,.55)}
 :root[data-style="daylight"] .lf-card{--lf-accent:#9B5D00;background:var(--bg2)}
 .lf-fallback{display:grid;gap:16px;justify-items:start}
 .lf-card .fine{margin-top:16px}
-@media (max-width:899px){.sec.contact{padding-top:96px}.contact .col{background:none;backdrop-filter:none;-webkit-backdrop-filter:none;padding:0;gap:16px}.contact-intro{flex-basis:100%;background:var(--scrim);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:var(--rad);padding:22px 16px}.lf-card{flex-basis:100%;padding:22px 16px}}
+@media (max-width:899px){.sec.hero{flex-direction:column;align-items:stretch;padding-top:26vh;gap:16px}.hero .proof{display:none}.lf-card{flex:none;width:100%;margin-inline:auto;max-width:580px;padding:22px 16px}}
 .mail{user-select:all}
 .fine{margin-top:12px;font-size:.82rem;color:var(--muted)}
 .fine a{color:var(--text)}
@@ -291,8 +294,18 @@ html.view-open{overflow:hidden}
       <ul class="proof">
         <li>Applied ML since 2016</li><li>Data pipelines, end to end</li><li>AI practitioner</li><li>Engineering and analysis</li><li>Apps and internal tools</li><li>System designer</li>
       </ul>
-      <div class="cta"><a class="btn" href="#contact" data-lead-book>Book a 30-minute call</a><a class="ghost" href="#biz">See what I do</a></div>
+      <div class="cta"><a class="btn" href="#start" data-lead-book>Book a 30-minute call</a><a class="ghost" href="#biz">See what I do</a></div>
       <p class="fine">Booking uses Google Calendar. <a href="privacy/">Privacy</a></p>
+    </div>
+    <div class="lf-card" id="start">
+      <div data-lead-form="ziyuestudio">
+        <div class="lf-fallback">
+          <p>Send me a few lines by email, or pick a time for a 30-minute call.</p>
+          <a class="btn" href="mailto:{{EMAIL}}">Email me</a>
+          <a class="ghost" href="{{BOOKING}}" target="_blank" rel="noopener">Pick a time on Google Calendar</a>
+        </div>
+      </div>
+      <p class="fine">I use your details only to answer you. <a href="privacy/">Privacy</a></p>
     </div>
   </section>
 
@@ -307,7 +320,7 @@ html.view-open{overflow:hidden}
         <div><b>Build and support</b><span>Ordering, payments, website and apps, plus training and help afterward.</span></div>
       </div>
       <p class="terms">With my website service, every request gets a reply within seconds, and you can send invoices and ask for reviews. <a class="demo-link" href="demo/">Try the live demo</a></p>
-      <div class="cta" style="margin-top:20px"><a class="btn" href="#contact">Get in touch</a></div>
+      <div class="cta" style="margin-top:20px"><a class="btn" href="#start">Get in touch</a></div>
     </div>
   </section>
 
@@ -380,22 +393,13 @@ html.view-open{overflow:hidden}
     <div class="col">
       <div class="contact-intro">
         <h2>Tell me what you want to stop doing by hand.</h2>
-        <p class="lede">Send a few lines and you'll get a reply by email right away, or you can pick a time to talk.</p>
+        <p class="lede">Answer a few short questions and you'll get a reply by email right away, or you can pick a time to talk.</p>
+        <div class="cta"><a class="btn" href="#start">Start the form</a><a class="ghost" href="#start" data-lead-book>Book a 30-minute call</a></div>
         <p style="margin-top:28px"><a class="demo-link" href="demo/">See this form at work for a sample business</a></p>
         <div class="reach">
           <p>Or email <a class="mail" href="mailto:{{EMAIL}}">{{EMAIL}}</a></p>
           <p><a href="#" data-todo="linkedin-url" style="color:var(--text)">Connect on LinkedIn</a></p>
         </div>
-      </div>
-      <div class="lf-card">
-        <div data-lead-form="ziyuestudio">
-          <div class="lf-fallback">
-            <p>Send me a few lines by email, or pick a time for a 30-minute call.</p>
-            <a class="btn" href="mailto:{{EMAIL}}">Email me</a>
-            <a class="ghost" href="{{BOOKING}}" target="_blank" rel="noopener">Pick a time on Google Calendar</a>
-          </div>
-        </div>
-        <p class="fine">I use your details only to answer you. <a href="privacy/">Privacy</a></p>
       </div>
     </div>
   </section>
@@ -678,7 +682,9 @@ addEventListener('click',e=>{if(moved>6)return;if(e.target.closest('a,button,inp
 let moved=0;
 function syncApart(){const b=document.getElementById('apart');if(b){b.textContent=Et>.5?'Put it together':'Take it apart';b.setAttribute('aria-pressed',Et>.5);}}
 function toggleApart(){Et=Et>.5?0:1;holdE=0;syncApart();}
-const NOGRAB='a,button,input,label,select,textarea,.col,.demo,.venn,.apps,.why,.menu,header,footer';
+// Every "book" or "contact" button jumps to the form. The form lights up for a moment, so it is clear where to go.
+document.querySelectorAll('a[href="#start"]').forEach(b=>b.addEventListener('click',()=>{const c=document.getElementById('start');c.classList.remove('ping');void c.offsetWidth;c.classList.add('ping');if(matchMedia('(pointer:fine)').matches)setTimeout(()=>c.querySelector('.lf-page:not([hidden]) input,.lf-page:not([hidden]) select')?.focus({preventScroll:true}),500);}));
+const NOGRAB='.lf-card,a,button,input,label,select,textarea,.col,.demo,.venn,.apps,.why,.menu,header,footer';
 addEventListener('pointerdown',e=>{if(e.pointerType==='touch'||e.target.closest(NOGRAB))return;drag={x:e.clientX,y:e.clientY};moved=0;document.body.classList.add('grabbing');});
 addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;moved+=Math.abs(dx)+Math.abs(dy);drag={x:e.clientX,y:e.clientY};vYaw=dx*.006;vTilt=dy*.004;uYaw+=vYaw;uTilt+=vTilt;},{passive:true});
 addEventListener('pointerup',()=>{drag=null;document.body.classList.remove('grabbing');});
