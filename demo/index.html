@@ -19,8 +19,8 @@
 <script defer src="../assets/consent.js"></script>
 <script src="https://app.ziyuestudio.com/form.js" data-client="ziyuestudio" defer></script>
 <style>
-.dm-wrap{max-width:2000px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left,0px));padding-right:max(16px, env(safe-area-inset-right,0px))}
-@media (min-width:900px){.dm-wrap{padding-left:max(clamp(32px,6vw,160px), env(safe-area-inset-left,0px));padding-right:max(clamp(32px,6vw,160px), env(safe-area-inset-right,0px))}}
+.dm-wrap{padding-left:max(16px, env(safe-area-inset-left,0px));padding-right:max(16px, env(safe-area-inset-right,0px))}
+@media (min-width:900px){.dm-wrap{padding-left:max(clamp(32px,5.5vw,80px), calc((100% - 1280px) / 2), env(safe-area-inset-left,0px));padding-right:max(clamp(32px,5.5vw,80px), calc((100% - 1280px) / 2), env(safe-area-inset-right,0px))}}
 .dm-top{display:flex;align-items:center;flex-wrap:wrap;gap:10px 28px;padding-block:18px}
 .dm-brand{font-family:var(--display);font-weight:var(--hw);font-size:1.25rem;text-decoration:none;white-space:nowrap;margin-right:auto}
 .dm-nav{display:flex;flex-wrap:wrap;gap:4px clamp(12px,2vw,24px);font-size:.92rem;color:var(--muted)}
@@ -36,7 +36,7 @@
 main.dm-wrap{padding-top:28px;padding-bottom:64px}
 .dm h1{font-size:clamp(2.4rem,4.6vw,3.6rem)}
 .dm-lede{margin-top:18px;color:var(--muted);font-size:1.15rem;max-width:36em}
-.dm-cols{display:flex;flex-wrap:wrap;gap:32px;margin-top:44px;max-width:1280px}
+.dm-cols{display:flex;flex-wrap:wrap;gap:32px;margin-top:44px}
 .dm-card{flex:1 1 380px;min-width:0;border-radius:20px;padding:28px;border:1px solid var(--line)}
 /* the demo business has its own light look in both themes */
 .dm-form{--lf-accent:#0E1326;--lf-accent-ink:#FFFFFF;--lf-field:#FFFFFF;--lf-ink:#0E1326;--lf-muted:#56607A;--lf-line:#8B95AF;--lf-radius:10px;--lf-font:var(--body);--text:#0E1326;background:#F5F7FB;color:#0E1326;color-scheme:light}
