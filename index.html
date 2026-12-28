@@ -249,7 +249,7 @@ main{overflow-x:clip}
 :root[data-style="daylight"] .lf-card{--lf-accent:#9B5D00;background:var(--bg2)}
 .lf-fallback{display:grid;gap:16px;justify-items:start}
 .lf-card .fine{margin-top:16px}
-@media (max-width:699px){.stage h1{top:76px}.core{top:38%;width:210px;padding:34px 10px;font-size:1.45rem}.opts{position:absolute;left:0;right:0;bottom:18px;display:grid;gap:7px}.opts button{position:static;transform:none;width:auto;max-width:none;min-height:46px;padding:8px 16px;font-size:1rem;border-radius:99px}.opts button:hover{transform:none}.lf-in-card{padding:20px 18px}}
+@media (max-width:699px){.stage h1{top:76px}.core{top:38%;width:210px;padding:34px 10px;font-size:1.45rem}.opts{position:absolute;left:0;right:0;bottom:calc(18px + var(--ck,0px));display:grid;grid-template-columns:1fr 1fr;gap:8px}.opts button{position:static;transform:none;width:auto;max-width:none;min-height:56px;padding:8px 12px;font-size:.96rem;line-height:1.25;border-radius:22px}.opts button:hover{transform:none}.lf-in-card{padding:20px 18px}}
 @media (max-width:699px) and (max-height:779px){.stage{min-height:740px}.stage h1{font-size:1.6rem}}
 @media (prefers-reduced-motion:reduce){.stage *,.dock{transition:none!important}}
 .mail{user-select:all}
@@ -342,7 +342,7 @@ html.view-open{overflow:hidden}
     <ul class="proof">
         <li>Applied ML since 2016</li><li>Data pipelines, end to end</li><li>AI practitioner</li><li>Engineering and analysis</li><li>Apps and internal tools</li><li>System designer</li>
       </ul>
-    <p class="quick"><a class="ghost" href="#biz">See what I do</a><a class="ghost" href="mailto:ziyueli.business@gmail.com">Email me</a><a class="ghost" href="#" data-todo="linkedin-url">LinkedIn</a></p>
+    <p class="quick"><a class="ghost" href="#biz">See what I do</a><a class="ghost" href="mailto:ziyueli.business@gmail.com">Email me</a><a class="ghost" href="https://linkedin.com/in/ziyueli" rel="me">LinkedIn</a></p>
   </div>
 
   <section class="sec" id="biz" data-mode="store" style="--sec:var(--c1)">
@@ -432,7 +432,7 @@ html.view-open{overflow:hidden}
       <div class="cta"><a class="btn amber" id="slot" href="#start">Tell me what you need</a></div>
       <ul class="reach">
         <li><span>Email</span><a href="mailto:ziyueli.business@gmail.com">ziyueli.business@gmail.com</a></li>
-        <li><span>LinkedIn</span><a href="#" data-todo="linkedin-url">Connect with me</a></li>
+        <li><span>LinkedIn</span><a href="https://linkedin.com/in/ziyueli" rel="me">Connect with me</a></li>
         <li><span>Live demo</span><a href="demo/">See this form at work for a sample business</a></li>
       </ul>
     </div>
@@ -776,7 +776,7 @@ card.addEventListener('leadform:sent',()=>{edge.next=1;formState='sent';sizeCard
 (function wireLoop(){requestAnimationFrame(wireLoop);const r=wires.getBoundingClientRect();if(r.bottom<0||stage.classList.contains('open')||stage.classList.contains('going')||!P.length)return;
   const w=Math.round(r.width*D),h=Math.round(r.height*D);if(wires.width!==w)wires.width=w;if(wires.height!==h)wires.height=h;wx.setTransform(D,0,0,D,0,0);wx.clearRect(0,0,r.width,r.height);
   const now=performance.now()/1000,phone=W<700,gx=cur.cx-r.left,gy=cur.y-r.top;
-  [...opts.children].forEach((b,i)=>{if(phone&&i)return;const q=b.getBoundingClientRect(),by=q.top+q.height/2-r.top,bx=q.left+q.width/2-r.left,c=CAT[i%3],on=hot===i,n=phone?9:7,ex=bx+Math.sign(gx-bx)*q.width/2;
+  [...opts.children].forEach((b,i)=>{if(phone&&i>1)return;const q=b.getBoundingClientRect(),by=q.top+q.height/2-r.top,bx=q.left+q.width/2-r.left,c=CAT[i%3],on=hot===i,n=phone?9:7,ex=bx+Math.sign(gx-bx)*q.width/2;
     for(let k=0;k<n;k++){const p=P[hubs[(i*37+k*11)%hubs.length]];if(!p||!p.q)continue;const sx=phone?q.left-r.left+q.width*(k+.5)/n:ex,sy=phone?q.top-r.top:by,x=p.sx-r.left,y=p.sy-r.top,mx=(sx+x)/2,my=(sy+y)/2+(phone?0:(sy-gy)*.35);
       wx.strokeStyle=`rgba(${c[0]},${c[1]},${c[2]},${on?.75:.28})`;wx.lineWidth=on?1.4:.8;wx.beginPath();wx.moveTo(sx,sy);wx.quadraticCurveTo(mx,my,x,y);wx.stroke();
       if(reduce)continue;const u=(now*(on?.7:.3)+k/7+i*.13)%1,v=1-u;wx.fillStyle=`rgba(${c[0]},${c[1]},${c[2]},.95)`;wx.beginPath();wx.arc(v*v*sx+2*v*u*mx+u*u*x,v*v*sy+2*v*u*my+u*u*y,on?2.6:1.6,0,6.283);wx.fill();}});})();
@@ -784,7 +784,7 @@ drawOpts();
 // One button: it floats at the bottom of the screen, above the cookie message. Near the last section it slides to its place there, and out again on the way up.
 const slot=document.getElementById('slot');let lift=0;
 function setDock(){const q=slot.getBoundingClientRect(),h=innerHeight,cookie=document.getElementById('zl-consent'),want=cookie?cookie.offsetHeight:0;
-  lift+=reduce||Math.abs(want-lift)<1?want-lift:(want-lift)*.2;if(lift!==want)requestAnimationFrame(setDock);
+  lift+=reduce||Math.abs(want-lift)<1?want-lift:(want-lift)*.2;document.documentElement.style.setProperty('--ck',lift+'px');if(lift!==want)requestAnimationFrame(setDock);
   const y0=h-lift-q.height-22,x0=(W-q.width)/2,away=q.top-y0,k=reduce?+(away<=0):ease(1-Math.max(0,Math.min(1,away/(h*.38)))),there=away<=0;
   dock.hidden=stage.getBoundingClientRect().bottom>h*.45&&!there;dock.classList.toggle('set',there);slot.classList.toggle('wait',!there);
   dock.style.setProperty('--dx',x0+(q.left-x0)*k+'px');dock.style.setProperty('--dy',y0+'px');}
